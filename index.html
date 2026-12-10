@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TBC Bank — AI Muddatli Omonat Kalkulyatori (5-Laboratoriya)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <!-- TBC Bank Top Header -->
+    <header class="tbc-header">
+        <div class="brand">
+            <div class="tbc-logo">
+                <svg width="34" height="34" viewBox="0 0 36 36" fill="none">
+                    <rect width="36" height="36" rx="10" fill="white" fill-opacity="0.18"/>
+                    <path d="M18 7C12.48 7 8 11.48 8 17C8 22.52 12.48 27 18 27C23.52 27 28 22.52 28 17C28 11.48 23.52 7 18 7ZM18 22.5C14.96 22.5 12.5 20.04 12.5 17C12.5 13.96 14.96 11.5 18 11.5C21.04 11.5 23.5 13.96 23.5 17C23.5 20.04 21.04 22.5 18 22.5Z" fill="white"/>
+                    <circle cx="18" cy="17" r="2.8" fill="#00E5FF"/>
+                </svg>
+            </div>
+            <div>
+                <div class="title-row">
+                    <h1>TBC Bank Uzbekistan — AI Omonat Kalkulyatori</h1>
+                    <span class="official-pill">tbcbank.uz real shartlari asosida</span>
+                </div>
+                <p>Sun'iy intellekt yordamida muddatli depozit daromadini hisoblash, kapitalizatsiya va AI tarif tavsiyasi</p>
+            </div>
+        </div>
+        <div class="student-badge">
+            <div class="lab-tag">5-Laboratoriya ishi • 03.12.2026</div>
+            <div class="student-name">Nazimov Tohir Utkir o'g'li</div>
+        </div>
+    </header>
+
+    <!-- TBC Quick Highlights Strip -->
+    <div class="highlights-bar">
+        <div class="hl-item">
+            <span class="hl-icon">📈</span>
+            <div>
+                <strong>17,2% gacha</strong>
+                <span>Yillik stavka (kapitalizatsiya bilan)</span>
+            </div>
+        </div>
+        <div class="hl-item">
+            <span class="hl-icon">💳</span>
+            <div>
+                <strong>100 000 so'mdan</strong>
+                <span>Minimal omonat summasi ($1 000 USD)</span>
+            </div>
+        </div>
+        <div class="hl-item">
+            <span class="hl-icon">📅</span>
+            <div>
+                <strong>Har oyda to'lov</strong>
+                <span>Omonat ochilgan sanada kartaga</span>
+            </div>
+        </div>
+        <div class="hl-item">
+            <span class="hl-icon">🛡️</span>
+            <div>
+                <strong>100% Sug'urtalangan</strong>
+                <span>Omonatlarni kafolatlash agentligi</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Interactive Workspace -->
+    <div class="main-grid">
+        <!-- Left Configurator (TBC Style) -->
+        <section class="card config-card">
+            <div class="card-top">
+                <h2>Omonat shartlarini sozlang</h2>
+                <div class="currency-switch" id="currencySwitch">
+                    <button type="button" class="curr-btn active" data-curr="UZS">UZS</button>
+                    <button type="button" class="curr-btn" data-curr="USD">USD</button>
+                </div>
+            </div>
+
+            <!-- Duration Pills -->
+            <div class="form-group">
+                <label>Omonat muddatini belgilang</label>
+                <div class="duration-pills" id="durationPills">
+                    <button type="button" class="dur-btn active" data-months="3" data-rate="17.0">
+                        <span class="m-txt">3 oy</span>
+                        <span class="r-txt">17,0%</span>
+                    </button>
+                    <button type="button" class="dur-btn" data-months="6" data-rate="17.0">
+                        <span class="m-txt">6 oy</span>
+                        <span class="r-txt">17,0%</span>
+                    </button>
+                    <button type="button" class="dur-btn" data-months="13" data-rate="16.0">
+                        <span class="m-txt">13 oy</span>
+                        <span class="r-txt">16,0%</span>
+                    </button>
+                    <button type="button" class="dur-btn" data-months="24" data-rate="15.0">
+                        <span class="m-txt">24 oy</span>
+                        <span class="r-txt">15,0%</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Deposit Amount -->
+            <div class="form-group">
+                <div class="label-row">
+                    <label for="amountInput">Omonat summangizni kiriting</label>
+                    <span class="limit-hint" id="maxLimitHint">Maks: 5 000 000 000 so'm</span>
+                </div>
+                <div class="input-wrapper">
+                    <input type="number" id="amountInput" value="50000000" min="100000" max="5000000000" step="100000">
+                    <span class="unit-tag" id="unitTag">UZS</span>
+                </div>
+                <input type="range" id="amountRange" min="100000" max="500000000" step="500000" value="50000000">
+            </div>
+
+            <!-- TBC Toggle Options -->
+            <div class="toggles-box">
+                <label class="toggle-row">
+                    <div>
+                        <span class="t-title">Avtomatik kapitalizatsiya (+0.2%)</span>
+                        <span class="t-desc">Foizlar har oy asosiy summaga qo'shilib boradi</span>
+                    </div>
+                    <input type="checkbox" id="capToggle" checked>
+                    <span class="slider"></span>
+                </label>
+
+                <label class="toggle-row">
+                    <div>
+                        <span class="t-title">To'ldirish imkoniyati</span>
+                        <span class="t-desc">Omonatni oyma-oy qo'shimcha to'ldirib borish</span>
+                    </div>
+                    <input type="checkbox" id="topupToggle">
+                    <span class="slider"></span>
+                </label>
+
+                <div class="sub-input" id="monthlyTopupBox" style="display:none;">
+                    <label for="monthlyAddInput">Har oylik qo'shimcha summa:</label>
+                    <input type="number" id="monthlyAddInput" value="1000000" min="0" step="100000">
+                </div>
+
+                <label class="toggle-row">
+                    <div>
+                        <span class="t-title">Qisman pul yechish</span>
+                        <span class="t-desc">1 oydan so'ng 100 000 so'm qoldirib yechish</span>
+                    </div>
+                    <input type="checkbox" id="withdrawToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <!-- AI Goal Selector -->
+            <div class="form-group">
+                <label for="aiGoalSelect">🤖 AI maslahatchi uchun maqsadingiz</label>
+                <select id="aiGoalSelect">
+                    <option value="max_profit" selected>Maksimal foiz daromadi olish</option>
+                    <option value="monthly_card">Har oy kartaga passiv daromad tushishi</option>
+                    <option value="flexible_save">Katta xarid uchun moslashuvchan jamg'arma</option>
+                </select>
+            </div>
+        </section>
+
+        <!-- Right Results & AI Analytics -->
+        <section class="results-col">
+            <!-- Hero TBC Result Card -->
+            <div class="tbc-result-banner">
+                <div class="res-main">
+                    <span class="res-label">Muddat oxirida foizlar bilan jami summa</span>
+                    <div class="res-total" id="heroTotalSum">52 162 118 UZS</div>
+                    <div class="res-meta">
+                        <span>Amaldagi stavka: <strong id="heroAppliedRate">17,2% yiliga</strong></span>
+                        <span>•</span>
+                        <span>Omonat turi: <strong id="heroProductType">To'ldirilmaydigan va yechilmaydigan</strong></span>
+                    </div>
+                </div>
+                <div class="res-side-boxes">
+                    <div class="mini-stat">
+                        <span>Jami kiritilgan</span>
+                        <strong id="heroPrincipal">50 000 000 UZS</strong>
+                    </div>
+                    <div class="mini-stat profit-stat">
+                        <span>Sof foiz daromadi</span>
+                        <strong id="heroProfit">+2 162 118 UZS</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Financial Advisor Box -->
+            <div class="ai-advisor-card">
+                <div class="ai-head">
+                    <div class="ai-title">
+                        <span class="ai-chip">AI TAHLIL</span>
+                        <h3>TBC Bank Sun'iy Intellekt Moliyaviy Tavsiyasi</h3>
+                    </div>
+                    <span class="ai-score" id="aiScoreBadge">AI Optimal Ball: 95/100</span>
+                </div>
+                <ul class="ai-insights" id="aiInsightsList"></ul>
+            </div>
+
+            <!-- Charts Grid -->
+            <div class="charts-grid">
+                <div class="card chart-box">
+                    <h3>📊 Oylar bo'yicha TBC omonat o'sishi</h3>
+                    <canvas id="tbcGrowthChart"></canvas>
+                </div>
+                <div class="card chart-box">
+                    <h3>⚖️ Muddatlar kesimida daromad taqqoslamasi (3, 6, 13, 24 oy)</h3>
+                    <canvas id="tbcTermsChart"></canvas>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- TBC Bank 3 Official Deposit Types Comparison -->
+    <section class="card table-section">
+        <div class="sec-head">
+            <div>
+                <h3>🏦 TBC Bank Omonat Turlari va AI Moslik Taqqoslamasi</h3>
+                <p>Rasmiy TBC Bank qoidalariga ko'ra 3 xil omonat konfiguratsiyasi bo'yicha daromad tahlili</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>TBC Omonat Konfiguratsiyasi</th>
+                        <th>Maksimal Limit</th>
+                        <th>Yillik Stavka</th>
+                        <th>To'ldirish / Yechish</th>
+                        <th>Kutilayotgan Sof Foyda</th>
+                        <th>AI Tavsiyasi</th>
+                    </tr>
+                </thead>
+                <tbody id="tbcTypesBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Monthly Payout Schedule -->
+    <section class="card table-section">
+        <div class="sec-head">
+            <div>
+                <h3>📅 Oylik Foizlar Hisoblanishi va To'lov Jadvali</h3>
+                <p>TBC Bank qoidasi: foizlar har kuni minimal qoldiqqa hisoblanadi va oyiga bir marta ochilgan sanada to'lanadi</p>
+            </div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Oy</th>
+                        <th>Oy boshidagi qoldiq</th>
+                        <th>Qo'shimcha to'ldirish</th>
+                        <th>Oylik foiz daromadi</th>
+                        <th>Jami yig'ilgan foiz</th>
+                        <th>Oy oxiridagi balans</th>
+                    </tr>
+                </thead>
+                <tbody id="scheduleBody"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer class="tbc-footer">
+        <p>Manba: <strong>tbcbank.uz/product/depozity/term-deposit/</strong> asosida tayyorlandi • "Sun'iy intellekt" fanidan 5-laboratoriya ishi • Talaba: <strong>Nazimov Tohir Utkir o'g'li</strong></p>
+    </footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
